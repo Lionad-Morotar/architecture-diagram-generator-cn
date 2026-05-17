@@ -1,38 +1,38 @@
 # Architecture Diagram Generator
 
-**Need an architecture diagram? Get AI to build you one.**
+**需要一张架构图？让 AI 帮你生成。**
 
-Use [Claude.ai](https://claude.ai) with this special skill to generate professional architecture diagrams in seconds. Describe your system, and Claude creates a beautiful, dark-themed diagram as a standalone HTML file you can open in any browser.
+在 [Claude.ai](https://claude.ai) 上使用这个专用 skill，几秒钟内生成专业的架构图。描述你的系统，Claude 就会创建一个精美的深色主题图表，以独立的 HTML 文件呈现，可在任何浏览器中打开。
 
-- **No design skills needed** — just describe your architecture in plain English
-- **Iterate quickly** — ask Claude to add components, change layouts, or update styles
-- **Share easily** — output is a single HTML file, no special software required
-- **Export built in** — Copy / PNG / PDF buttons baked into every diagram
+- **无需设计技能** — 只需用自然语言描述你的架构
+- **快速迭代** — 让 Claude 添加组件、更改布局或更新样式
+- **轻松分享** — 输出为单个 HTML 文件，无需安装任何软件
+- **内置导出** — 每张图表都自带复制 / PNG / PDF 按钮
 
 ![Version](https://img.shields.io/badge/version-1.1-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Claude](https://img.shields.io/badge/Claude-Skill-orange)
 
-## 🚀 Quick Start (3 Steps)
+## 🚀 快速开始（3 步）
 
-### Step 1: Install the Skill
+### 第 1 步：安装 Skill
 
-> ⚠️ Available on Free, Pro, Max, Team, and Enterprise plans (Code Execution must be enabled in **Settings → Capabilities** first)
+> ⚠️ 适用于 Free、Pro、Max、Team 和 Enterprise 计划（需先在 **Settings → Capabilities** 中启用 Code Execution）
 
-1. Download [`architecture-diagram.zip`](architecture-diagram.zip)
-2. Go to [claude.ai](https://claude.ai) → **Customize** → **Skills**
-3. Click the **+** button → **+ Create skill** → **Upload a skill**, then upload the zip file
-4. Toggle the skill on
+1. 下载 [`architecture-diagram.zip`](architecture-diagram.zip)
+2. 进入 [claude.ai](https://claude.ai) → **Customize** → **Skills**
+3. 点击 **+** 按钮 → **+ Create skill** → **Upload a skill**，然后上传 zip 文件
+4. 开启该 skill
 
-📚 Need help? See the [full installation guide](#-installation) below.
+📚 需要帮助？请参阅下方的[完整安装指南](#-installation)。
 
-### Step 2: Get Text that Describes Your Architecture
+### 第 2 步：准备架构描述文本
 
-You just need a text description of your system. Pick whichever works for you:
+你只需要一段关于系统的文字描述，选择以下任意方式：
 
-**Option A: Have AI analyze your codebase**
+**方式 A：让 AI 分析你的代码库**
 
-Open your code in Cursor, Claude Code, Windsurf, or ChatGPT and ask:
+在 Cursor、Claude Code、Windsurf 或 ChatGPT 中打开你的代码并询问：
 
 ```
 Analyze this codebase and describe the architecture. Include all major
@@ -40,9 +40,9 @@ components, how they connect, what technologies they use, and any cloud
 services or integrations. Format as a list for an architecture diagram.
 ```
 
-**Option B: Write it yourself**
+**方式 B：自己编写**
 
-Just list your components and how they connect:
+列出你的组件及它们之间的连接关系：
 
 ```
 - React frontend talking to a Node.js API
@@ -51,17 +51,17 @@ Just list your components and how they connect:
 - Hosted on AWS with CloudFront CDN
 ```
 
-**Option C: Ask for a typical architecture**
+**方式 C：请求一个典型架构**
 
-Don't have a specific system? Ask Claude for a starting point:
+没有具体系统？让 Claude 提供一个起点：
 
 ```
 What's a typical architecture for a SaaS application?
 ```
 
-### Step 3: Generate Your Diagram by Asking Claude to Use the Skill 
+### 第 3 步：让 Claude 使用 Skill 生成图表
 
-Take the output from Step 2 and paste it into [Claude](https://claude.ai) (with the Architecture Diagram Generator skill installed):
+将第 2 步的输出粘贴到 [Claude](https://claude.ai) 中（已安装 Architecture Diagram Generator skill）：
 
 ```
 Use your architecture diagram skill to create an architecture diagram from this description:
@@ -69,15 +69,15 @@ Use your architecture diagram skill to create an architecture diagram from this 
 [PASTE YOUR ARCHITECTURE DESCRIPTION HERE]
 ```
 
-That's it! Claude will generate a beautiful HTML file you can open in any browser.
+完成！Claude 会生成一个精美的 HTML 文件，你可以在任何浏览器中打开。
 
-Then!  You can iterate simply by using chat.   Ask Claude:  Please update XYZ to see your diagram update in real time.  You can ask Claude to fix any issues you have with the diagram as well.  
+之后！你可以通过对话持续迭代。告诉 Claude：请更新 XYZ，即可看到图表实时更新。你也可以让 Claude 修复图表中的任何问题。
 
 ---
 
-### Example Prompts for Common Scenarios
+### 常见场景示例提示词
 
-**For a web app:**
+**Web 应用：**
 
 ```
 Create an architecture diagram for a web application with:
@@ -88,7 +88,7 @@ Create an architecture diagram for a web application with:
 - JWT authentication
 ```
 
-**For AWS serverless:**
+**AWS 无服务器：**
 
 ```
 Create an architecture diagram showing:
@@ -100,7 +100,7 @@ Create an architecture diagram showing:
 - Cognito for auth
 ```
 
-**For microservices:**
+**微服务：**
 
 ```
 Create an architecture diagram for a microservices system with:
@@ -114,74 +114,74 @@ Create an architecture diagram for a microservices system with:
 
 ---
 
-## 📸 Examples
+## 📸 示例
 
-### Web Application (React + Node.js + PostgreSQL)
+### Web 应用（React + Node.js + PostgreSQL）
 
 ![Web App Architecture](examples/images/web-app.png)
 
-### AWS Serverless (Lambda + API Gateway + DynamoDB)
+### AWS 无服务器（Lambda + API Gateway + DynamoDB）
 
 ![AWS Serverless Architecture](examples/images/aws-serverless.png)
 
-### Microservices (Kubernetes + API Gateway)
+### 微服务（Kubernetes + API Gateway）
 
 ![Microservices Architecture](examples/images/microservices.png)
 
-## 📤 Export your diagram
+## 📤 导出图表
 
-Open the HTML file in any modern browser and use the toolbar in the header:
+在任何现代浏览器中打开 HTML 文件，使用顶部工具栏：
 
-- **📋 Copy** — copy a high-resolution PNG to your clipboard, paste straight into Slides, Docs, or Slack
-- **🖼️ PNG** — download a high-resolution PNG file (great for slides and screenshots)
-- **📄 PDF** — download a PDF that preserves the dark theme
+- **📋 Copy** — 复制高分辨率 PNG 到剪贴板，直接粘贴到 Slides、Docs 或 Slack
+- **🖼️ PNG** — 下载高分辨率 PNG 文件（适合幻灯片和截图）
+- **📄 PDF** — 下载保留深色主题的 PDF 文件
 
-No install. No command line. Just open the file and click.
+无需安装。无需命令行。打开文件点击即可。
 
-## ✨ Features
+## ✨ 特性
 
-- **Beautiful dark theme** — Slate-950 background with subtle grid pattern
-- **Semantic color coding** — Consistent colors for frontend, backend, database, cloud, and security components
-- **Self-contained output** — Single HTML file with embedded CSS and inline SVG
-- **Works in any browser** — nothing to install, just open the file
-- **Professional typography** — JetBrains Mono for that technical aesthetic
-- **Smart layering** — Arrows render cleanly behind component boxes
+- **精美深色主题** — Slate-950 背景色搭配细微网格图案
+- **语义化配色** — 前端、后端、数据库、云服务和安全组件使用一致的颜色方案
+- **自包含输出** — 单个 HTML 文件，内嵌 CSS 和内联 SVG
+- **兼容所有浏览器** — 无需安装，直接打开文件
+- **专业排版** — JetBrains Mono 字体呈现技术美感
+- **智能分层** — 箭头在组件方框下层清晰渲染
 
-## 🎨 Color Palette
+## 🎨 调色板
 
-| Component Type | Color   | Use For                           |
-| -------------- | ------- | --------------------------------- |
-| Frontend       | Cyan    | Client apps, UI, edge devices     |
-| Backend        | Emerald | Servers, APIs, services           |
-| Database       | Violet  | Databases, storage, AI/ML         |
-| Cloud/AWS      | Amber   | Cloud services, infrastructure    |
-| Security       | Rose    | Auth, security groups, encryption |
-| External       | Slate   | Generic, external systems         |
+| 组件类型 | 颜色   | 用途                               |
+| -------- | ------ | ---------------------------------- |
+| 前端     | 青色   | 客户端应用、UI、边缘设备           |
+| 后端     | 翡翠绿 | 服务器、API、服务                  |
+| 数据库   | 紫色   | 数据库、存储、AI/ML                |
+| 云服务   | 琥珀色 | 云服务、基础设施                   |
+| 安全     | 玫瑰色 | 认证、安全组、加密                 |
+| 外部     | 石板色 | 通用组件、外部系统                 |
 
-## 📦 Installation
+## 📦 安装
 
-> ⚠️ **Available on:** Free, Pro, Max, Team, and Enterprise plans
+> ⚠️ **适用于：** Free、Pro、Max、Team 和 Enterprise 计划
 >
-> **Prerequisite:** Code Execution must be enabled before you can upload a custom skill:
-> - Free / Pro / Max — turn on under **Settings → Capabilities**
-> - Team / Enterprise — admin enables under **Organization settings → Skills**
+> **前提条件：** 必须先启用 Code Execution 才能上传自定义 skill：
+> - Free / Pro / Max — 在 **Settings → Capabilities** 中开启
+> - Team / Enterprise — 管理员在 **Organization settings → Skills** 中启用
 
-> 📚 **New to Claude Skills?** Check out the official guide: [Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+> 📚 **Claude Skills 新手？** 查看官方指南：[Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
-### Claude.ai (Recommended)
+### Claude.ai（推荐）
 
-1. Download [`architecture-diagram.zip`](architecture-diagram.zip)
-2. Go to **Customize** → **Skills**
-3. Click the **+** button, then **+ Create skill**, then **Upload a skill**
-4. Choose the zip file and toggle the skill on
+1. 下载 [`architecture-diagram.zip`](architecture-diagram.zip)
+2. 进入 **Customize** → **Skills**
+3. 点击 **+** 按钮，然后选择 **+ Create skill**，再选择 **Upload a skill**
+4. 选择 zip 文件并开启该 skill
 
-### Claude.ai Projects (Alternative)
+### Claude.ai 项目（替代方式）
 
-1. In your Claude.ai Project, upload the [`architecture-diagram.zip`](architecture-diagram.zip) to the Project Knowledge
+1. 在你的 Claude.ai 项目中，将 [`architecture-diagram.zip`](architecture-diagram.zip) 上传到 Project Knowledge
 
 ### Claude Code CLI
 
-Extract to your skills directory:
+解压到你的 skills 目录：
 
 ```bash
 # Global skills
@@ -191,9 +191,9 @@ unzip architecture-diagram.zip -d ~/.claude/skills/
 unzip architecture-diagram.zip -d ./.claude/skills/
 ```
 
-### Manual Setup
+### 手动安装
 
-Simply ensure both files are accessible to Claude:
+确保以下两个文件可被 Claude 访问：
 
 ```
 architecture-diagram/
@@ -202,37 +202,37 @@ architecture-diagram/
     └── template.html     # Base template
 ```
 
-## 💾 Output
+## 💾 输出
 
-Claude generates a self-contained HTML file that you can:
+Claude 生成一个自包含的 HTML 文件，你可以：
 
-- Open directly in any browser
-- Share with teammates (just send the file!)
-- Include in documentation
-- Print or export to PDF
-- Host on any static site
+- 在任何浏览器中直接打开
+- 与团队成员分享（直接发送文件！）
+- 嵌入到文档中
+- 打印或导出为 PDF
+- 部署到任何静态网站
 
-## 📐 What's Included in Output
+## 📐 输出内容
 
-Each generated diagram includes:
+每张生成的图表包含：
 
-1. **Header** — Project title with animated status indicator
-2. **Main diagram** — SVG with all components and connections
-3. **Summary cards** — 3 info cards highlighting key details
-4. **Footer** — Project metadata
+1. **标题栏** — 项目标题及动态状态指示器
+2. **主图表** — 包含所有组件和连接关系的 SVG
+3. **摘要卡片** — 3 张信息卡片展示关键细节
+4. **页脚** — 项目元数据
 
-## 🛠 Customization
+## 🛠 自定义
 
-The skill uses a consistent design system, but Claude will adapt:
+该 skill 使用一致的设计系统，Claude 会根据你的描述自动调整：
 
-- **Layout** — Components positioned based on your system's flow
-- **Connections** — Arrows showing data flow and relationships
-- **Labels** — Protocols, ports, and annotations
-- **Groupings** — Security groups, cloud regions, bounded contexts
+- **布局** — 基于系统数据流定位组件
+- **连接** — 箭头展示数据流向和关系
+- **标签** — 协议、端口和注解
+- **分组** — 安全组、云区域、限界上下文
 
-## 📄 Example Output
+## 📄 输出示例
 
-The generated HTML structure:
+生成的 HTML 结构：
 
 ```html
 <!DOCTYPE html>
@@ -253,30 +253,30 @@ The generated HTML structure:
 </html>
 ```
 
-## 🔧 Technical Details
+## 🔧 技术细节
 
-- **SVG viewBox:** Typically 1000-1100px wide, scales responsively
-- **Font:** JetBrains Mono (loaded from Google Fonts)
-- **Background:** `#020617` with 40px grid pattern
-- **Z-ordering:** Arrows drawn first, masked by opaque backgrounds under transparent component fills
+- **SVG viewBox：** 通常为 1000-1100px 宽，响应式缩放
+- **字体：** JetBrains Mono（从 Google Fonts 加载）
+- **背景色：** `#020617`，搭配 40px 网格图案
+- **Z 轴排序：** 箭头先绘制，被组件透明填充下方的不透明背景遮罩
 
-## 📄 Sister skill
+## 📄 姊妹 skill
 
-For step-by-step workflows that unfold in time — approval flows, runbooks, automation pipelines, [process-flow-diagram-generator](https://github.com/Cocoon-AI/process-flow-diagram-generator) — same design language, different shape language.
+用于按时间顺序展开的步骤化工作流 — 审批流程、运维手册、自动化管线，请使用 [process-flow-diagram-generator](https://github.com/Cocoon-AI/process-flow-diagram-generator) — 相同的设计语言，不同的图形表达。
 
-## 📝 License
+## 📝 许可证
 
-MIT License — Free to use, modify, and distribute.
+MIT License — 可自由使用、修改和分发。
 
-## 👥 Contributing
+## 👥 贡献
 
-Suggestions and improvements welcome! Feel free to:
+欢迎提出建议和改进！你可以：
 
-- Open an issue for bugs or feature requests
-- Submit a PR with enhancements
-- Share your generated diagrams
+- 提交 issue 报告 bug 或功能需求
+- 提交 PR 进行增强
+- 分享你生成的图表
 
-## 📬 Contact
+## 📬 联系方式
 
 **Cocoon AI**
 📧 hello@cocoon-ai.com

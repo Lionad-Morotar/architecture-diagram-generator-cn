@@ -1,21 +1,21 @@
 ---
 name: architecture-diagram
-description: Create polished dark-themed architecture diagrams as self-contained HTML+SVG files. Use when the user asks for system, infrastructure, cloud, security, or network topology diagrams.
+description: 创建精美的深色主题架构图，输出为独立的 HTML+SVG 文件。当用户需要系统架构、基础设施、云架构、安全架构或网络拓扑图时使用。
 ---
 
 # Architecture Diagram Skill
 
-Create professional technical architecture diagrams as self-contained HTML files with inline SVG graphics and CSS styling.
+创建专业的技术架构图，输出为内联 SVG 图形和 CSS 样式的独立 HTML 文件。
 
-> **Version 1.1** · MIT License · Authored by [Cocoon AI](mailto:hello@cocoon-ai.com)
+> **版本 1.1** · MIT 许可证 · 由 [Cocoon AI](mailto:hello@cocoon-ai.com) 编写
 
-## Design System
+## 设计系统
 
-### Color Palette
+### 色彩调色板
 
-Use these semantic colors for component types:
+根据组件类型使用以下语义化颜色：
 
-| Component Type | Fill (rgba) | Stroke |
+| 组件类型 | 填充色 (rgba) | 描边色 |
 |---------------|-------------|--------|
 | Frontend | `rgba(8, 51, 68, 0.4)` | `#22d3ee` (cyan-400) |
 | Backend | `rgba(6, 78, 59, 0.4)` | `#34d399` (emerald-400) |
@@ -25,115 +25,115 @@ Use these semantic colors for component types:
 | Message Bus | `rgba(251, 146, 60, 0.3)` | `#fb923c` (orange-400) |
 | External/Generic | `rgba(30, 41, 59, 0.5)` | `#94a3b8` (slate-400) |
 
-### Typography
+### 字体排版
 
-Use JetBrains Mono for all text (monospace, technical aesthetic):
+所有文本使用 JetBrains Mono（等宽字体，技术美学风格）：
 ```html
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 ```
 
-Font sizes: 12px for component names, 9px for sublabels, 8px for annotations, 7px for tiny labels.
+字体大小：组件名称 12px，副标签 9px，注释 8px，微型标签 7px。
 
-### Visual Elements
+### 视觉元素
 
-**Background:** `#020617` (slate-950) with subtle grid pattern:
+**背景：** `#020617` (slate-950)，带细微网格纹理：
 ```svg
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
   <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
 </pattern>
 ```
 
-**Component boxes:** Rounded rectangles (`rx="6"`) with 1.5px stroke, semi-transparent fills.
+**组件框：** 圆角矩形（`rx="6"`），1.5px 描边，半透明填充。
 
-**Security groups:** Dashed stroke (`stroke-dasharray="4,4"`), transparent fill, rose color.
+**安全组：** 虚线描边（`stroke-dasharray="4,4"`），透明填充，玫瑰色。
 
-**Region boundaries:** Larger dashed stroke (`stroke-dasharray="8,4"`), amber color, `rx="12"`.
+**区域边界：** 较大的虚线描边（`stroke-dasharray="8,4"`），琥珀色，`rx="12"`。
 
-**Arrows:** Use SVG marker for arrowheads:
+**箭头：** 使用 SVG marker 定义箭头：
 ```svg
 <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
   <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
 </marker>
 ```
 
-**Arrow z-order:** Draw connection arrows early in the SVG (after the background grid) so they render behind component boxes. SVG elements are painted in document order, so arrows drawn first will appear behind shapes drawn later.
+**箭头绘制层级：** 在 SVG 中尽早绘制连接箭头（在背景网格之后），使其渲染在组件框的后面。SVG 元素按文档顺序绘制，因此先绘制的箭头会出现在后绘制的形状之后。
 
-**Masking arrows behind transparent fills:** Since component boxes use semi-transparent fills (`rgba(..., 0.4)`), arrows behind them will show through. To fully mask arrows, draw an opaque background rect (e.g., `fill="#0f172a"`) at the same position before drawing the semi-transparent styled rect on top:
+**透明填充下的箭头遮罩：** 由于组件框使用半透明填充（`rgba(..., 0.4)`），其后面的箭头会透出来。要完全遮住箭头，需在绘制半透明样式矩形之前，先在相同位置绘制一个不透明的背景矩形（例如 `fill="#0f172a"`）：
 ```svg
-<!-- Opaque background to mask arrows -->
+<!-- 不透明背景遮罩箭头 -->
 <rect x="X" y="Y" width="W" height="H" rx="6" fill="#0f172a"/>
-<!-- Styled component on top -->
+<!-- 上层样式组件 -->
 <rect x="X" y="Y" width="W" height="H" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
 ```
 
-**Auth/security flows:** Dashed lines in rose color (`#fb7185`).
+**认证/安全流程：** 玫瑰色虚线（`#fb7185`）。
 
-**Message buses / Event buses:** Small connector elements between services. Use orange color (`#fb923c` stroke, `rgba(251, 146, 60, 0.3)` fill):
+**消息总线 / 事件总线：** 服务之间的小型连接器元素。使用橙色（`#fb923c` 描边，`rgba(251, 146, 60, 0.3)` 填充）：
 ```svg
 <rect x="X" y="Y" width="120" height="20" rx="4" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1"/>
 <text x="CENTER_X" y="Y+14" fill="#fb923c" font-size="7" text-anchor="middle">Kafka / RabbitMQ</text>
 ```
 
-### Spacing Rules
+### 间距规则
 
-**CRITICAL:** When stacking components vertically, ensure proper spacing to avoid overlaps:
+**关键：** 垂直堆叠组件时，确保适当的间距以避免重叠：
 
-- **Standard component height:** 60px for services, 80-120px for larger components
-- **Minimum vertical gap between components:** 40px
-- **Inline connectors (message buses):** Place IN the gap between components, not overlapping
+- **标准组件高度：** 服务类 60px，较大组件 80-120px
+- **组件间最小垂直间距：** 40px
+- **内联连接器（消息总线）：** 放置在组件之间的间距中，不要重叠
 
-**Example vertical layout:**
+**垂直布局示例：**
 ```
-Component A: y=70,  height=60  → ends at y=130
-Gap:         y=130 to y=170   → 40px gap, place bus at y=140 (20px tall)
-Component B: y=170, height=60  → ends at y=230
-```
-
-**Wrong:** Placing a message bus at y=160 when Component B starts at y=170 (causes overlap)
-**Right:** Placing a message bus at y=140, centered in the 40px gap (y=130 to y=170)
-
-### Legend Placement
-
-**CRITICAL:** Place legends OUTSIDE all boundary boxes (region boundaries, cluster boundaries, security groups).
-
-- Calculate where all boundaries end (y position + height)
-- Place legend at least 20px below the lowest boundary
-- Expand SVG viewBox height if needed to accommodate
-
-**Example:**
-```
-Kubernetes Cluster: y=30, height=460 → ends at y=490
-Legend should start at: y=510 or below
-SVG viewBox height: at least 560 to fit legend
+组件 A: y=70,  height=60  → 底边在 y=130
+间距:       y=130 到 y=170   → 40px 间距，总线放置在 y=140（高 20px）
+组件 B: y=170, height=60  → 底边在 y=230
 ```
 
-**Wrong:** Legend at y=470 inside a cluster boundary that ends at y=490
-**Right:** Legend at y=510, below the cluster boundary, with viewBox height extended
+**错误：** 组件 B 从 y=170 开始时，消息总线放在 y=160（导致重叠）
+**正确：** 消息总线放在 y=140，居中于 40px 间距中（y=130 到 y=170）
 
-### Layout Structure
+### 图例放置
 
-1. **Header** - Title with pulsing dot indicator, subtitle, and export toolbar
-2. **Main SVG diagram** - Contained in rounded border card
-3. **Summary cards** - Grid of 3 cards below diagram with key details
-4. **Footer** - Minimal metadata line
+**关键：** 图例必须放在所有边界框（区域边界、集群边界、安全组）之外。
 
-### Export Toolbar (built-in)
+- 计算所有边界框的结束位置（y 坐标 + 高度）
+- 图例至少放在最低边界下方 20px 处
+- 如有需要，扩展 SVG viewBox 高度以容纳图例
 
-Every diagram ships with a single unobtrusive `⋯` toggle in the header. Click it to reveal three buttons — 📋 Copy (high-DPI PNG to clipboard, scale: 2), 🖼️ PNG (high-DPI PNG download), 📄 PDF (PNG embedded in a one-page PDF via jsPDF). The toolbar collapses back to the icon by default so it doesn't clutter the diagram. All three formats use the same html2canvas capture (with the toolbar excluded and 32px padding around the content), so PDF preserves the dark theme without going through the browser's print dialog.
+**示例：**
+```
+Kubernetes 集群: y=30, height=460 → 底边在 y=490
+图例起始位置: y=510 或更低
+SVG viewBox 高度: 至少 560 才能容纳图例
+```
 
-When generating a new diagram, keep these intact in the template:
-- The two CDN scripts in `<head>` (pinned versions, with Subresource Integrity hashes and `crossorigin="anonymous"`):
+**错误：** 图例放在 y=470，位于底边为 y=490 的集群边界内
+**正确：** 图例放在 y=510，位于集群边界下方，viewBox 高度已扩展
+
+### 布局结构
+
+1. **页头** - 带脉冲圆点指示器的标题、副标题和导出工具栏
+2. **主 SVG 图表** - 包含在圆角边框卡片中
+3. **摘要卡片** - 图表下方 3 张关键信息卡片的网格
+4. **页脚** - 简洁的元数据行
+
+### 导出工具栏（内置）
+
+每张图在页头配有一个不显眼的 `⋯` 切换按钮。点击后展开三个按钮 — 📋 复制（高分辨率 PNG 到剪贴板，缩放比例 2）、🖼️ PNG（高分辨率 PNG 下载）、📄 PDF（通过 jsPDF 将 PNG 嵌入单页 PDF）。工具栏默认折叠回图标，不会干扰图表。三种格式共用同一个 html2canvas 截图（排除工具栏，内容周围留 32px 内边距），因此 PDF 保持深色主题，无需经过浏览器的打印对话框。
+
+生成新图表时，保持模板中的以下内容不变：
+- `<head>` 中的两个 CDN 脚本（固定版本，含子资源完整性哈希和 `crossorigin="anonymous"`）：
   - `https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js` — `integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H"`
   - `https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js` — `integrity="sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/"`
-  - SRI ensures generated diagrams are tamper-resistant against CDN compromise. Do not modify the hashes; if the version is bumped, the new hash must be computed fresh.
-- `id="report-container"` on the outermost `.container` div (this is what gets captured)
-- `.toolbar` markup with `.toolbar-actions` (collapsed by default) and `.toolbar-toggle` (the `⋯` button)
+  - SRI 确保生成的图表在 CDN 遭到入侵时具备防篡改保护。不要修改哈希值；如果版本升级，必须重新计算新哈希。
+- 最外层 `.container` div 上的 `id="report-container"`（这是截图捕获的目标）
+- `.toolbar` 标记，包含 `.toolbar-actions`（默认折叠）和 `.toolbar-toggle`（`⋯` 按钮）
 - `.toolbar` CSS + `@media print { .toolbar { display: none !important; } }`
-- `copyAsImage()`, `downloadPNG()`, and `downloadPDF()` script before `</body>`, all using `getBoundingClientRect()` + `html2canvas(document.body, { x, y, width, height, ignoreElements })` to capture a precise rect with breathing room and no toolbar
+- `</body>` 之前的 `copyAsImage()`、`downloadPNG()` 和 `downloadPDF()` 脚本，均使用 `getBoundingClientRect()` + `html2canvas(document.body, { x, y, width, height, ignoreElements })` 来精确捕获带余量的矩形区域，排除工具栏
 
-Caveats: clipboard API needs a user gesture and a secure context (https/file/localhost). SVG `<foreignObject>` renders inconsistently in html2canvas — stick to plain `<svg>` shapes and `<text>`. Bump `scale: 2` to `3` or `4` for higher-res output.
+注意事项：剪贴板 API 需要用户手势和安全上下文（https/file/localhost）。SVG `<foreignObject>` 在 html2canvas 中渲染不一致 — 请使用纯 `<svg>` 形状和 `<text>`。如需更高分辨率输出，可将 `scale: 2` 提升至 `3` 或 `4`。
 
-### Component Box Pattern
+### 组件框模式
 
 ```svg
 <rect x="X" y="Y" width="W" height="H" rx="6" fill="FILL_COLOR" stroke="STROKE_COLOR" stroke-width="1.5"/>
@@ -141,7 +141,7 @@ Caveats: clipboard API needs a user gesture and a secure context (https/file/loc
 <text x="CENTER_X" y="Y+36" fill="#94a3b8" font-size="9" text-anchor="middle">sublabel</text>
 ```
 
-### Info Card Pattern
+### 信息卡片模式
 
 ```html
 <div class="card">
@@ -156,22 +156,22 @@ Caveats: clipboard API needs a user gesture and a secure context (https/file/loc
 </div>
 ```
 
-## Template
+## 模板
 
-Copy and customize the template at `resources/template.html`. Key customization points:
+复制并自定义 `resources/template.html` 中的模板。主要自定义点：
 
-1. Update the `<title>` and header text
-2. Modify SVG viewBox dimensions if needed (default: `1000 x 680`)
-3. Add/remove/reposition component boxes
-4. Draw connection arrows between components
-5. Update the three summary cards
-6. Update footer metadata
+1. 更新 `<title>` 和页头文本
+2. 如有需要修改 SVG viewBox 尺寸（默认：`1000 x 680`）
+3. 添加/删除/调整组件框位置
+4. 在组件之间绘制连接箭头
+5. 更新三张摘要卡片
+6. 更新页脚元数据
 
-## Output
+## 输出
 
-Always produce a single self-contained `.html` file with:
-- Embedded CSS (no external stylesheets except Google Fonts)
-- Inline SVG (no external images)
-- No JavaScript required (pure CSS animations)
+始终生成一个独立的 `.html` 文件，包含：
+- 内嵌 CSS（除 Google Fonts 外无外部样式表）
+- 内联 SVG（无外部图片）
+- 无需 JavaScript（纯 CSS 动画）
 
-The file should render correctly when opened directly in any modern browser. The export toolbar uses two CDN scripts (html2canvas and jsPDF) — no other JavaScript dependencies.
+该文件在任意现代浏览器中直接打开即可正确渲染。导出工具栏使用两个 CDN 脚本（html2canvas 和 jsPDF）— 无其他 JavaScript 依赖。
